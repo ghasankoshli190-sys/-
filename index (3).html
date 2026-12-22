@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة أسعار التوصيل | شركة أميال</title>
+    <!-- خط تجوال العربي الاحترافي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+
+    <main class="calculator-wrapper">
+        <!-- الهيدر والشعار -->
+        <header class="app-header">
+            <div class="logo-container">
+                <div class="brand-group">
+                    <div class="brand-badge">
+                        <img src="images/لوقو شركة اميال.jpg" alt="شعار شركة أميال" class="amyal-logo-img">
+                    </div>
+
+                    <div class="brand-text">
+                        <h1>أميال <span class="en-name">Amyal</span></h1>
+                        <p>حاسبة أسعار التوصيل</p>
+                    </div>
+                </div>
+
+                <div class="merchant-hook">
+                    <span class="hook-badge">اهلاً بك </span>
+                    <p class="hook-text">احسب سعر التوصيل للمنطقة التي ترديها في ثواني</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- جسم الحاسبة -->
+        <section class="calculator-body">
+
+            <!-- 1. اختيار المخزن (نقطة الانطلاق) -->
+            <div class="control-group">
+                <label class="section-label">1. اختر المخزن الذي سترسل البضاعة منه</label>
+                <div class="warehouse-toggle">
+                    <button type="button" class="warehouse-btn active" data-warehouse="tripoli" id="btn-tripoli">
+                        <span class="icon">🏢</span>
+                        <div class="btn-info">
+                            <strong>مخزن طرابلس</strong>
+                            <small>إلى جميع المناطق</small>
+                        </div>
+                    </button>
+                    <button type="button" class="warehouse-btn" data-warehouse="benghazi" id="btn-benghazi">
+                        <span class="icon">🏢</span>
+                        <div class="btn-info">
+                            <strong>مخزن بنغازي</strong>
+                            <small>إلى جميع المدن</small>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. البحث واختيار الوجهة -->
+            <div class="control-group">
+                <label for="search-input" class="section-label">2. ابحث أو اختر المدينة / المنطقة:</label>
+
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="اكتب اسم المنطقة (مثلاً: حي الأندلس، مصراتة، سبها...)" autocomplete="off">
+                    <button type="button" id="clear-search" title="مسح البحث" style="display: none;">✕</button>
+                </div>
+
+                <div class="select-wrapper">
+                    <select id="destination-select" size="1">
+                        <!-- يتم تعبئة الخيارات تلقائياً عبر الجافاسكربت -->
+                    </select>
+                </div>
+                <div class="region-tag-container">
+                    <span id="selected-region-badge" class="region-badge">المنطقة: طرابلس</span>
+                </div>
+            </div>
+
+            <!-- 3. حاسبة إضافية لقيمة الفاتورة (اختياري) -->
+            <div class="control-group extra-calc">
+                <div class="input-row">
+                    <div class="input-field">
+                        <label for="order-amount">قيمة البضاعة (د.ل) <span class="optional">(اختياري)</span></label>
+                        <input type="number" id="order-amount" min="0" step="1" placeholder="0">
+                    </div>
+                    <div class="input-field">
+                        <label for="parcels-count">عدد الطرود</label>
+                        <input type="number" id="parcels-count" min="1" max="50" value="1">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. بطاقة النتيجة النهائية -->
+            <div class="result-card" id="result-card">
+                <div class="route-summary">
+                    <span id="summary-from">مخزن طرابلس</span>
+                    <span class="arrow">⬅</span>
+                    <span id="summary-to">النوفليين</span>
+                </div>
+
+                <div class="price-breakdown">
+                    <div class="price-item">
+                        <span>سعر التوصيل (للطرد الواحد):</span>
+                        <strong id="unit-delivery-price">10 د.ل</strong>
+                    </div>
+                    <div class="price-item">
+                        <span>المدة المتوقعة للتوصيل:</span>
+                        <strong id="estimated-delivery-time">خلال 24 ساعة</strong>
+                    </div>
+                    <div class="price-item" id="total-delivery-row" style="display: none;">
+                        <span>إجمالي التوصيل (<span id="count-label">1</span> طرود):</span>
+                        <strong id="total-delivery-price">10 د.ل</strong>
+                    </div>
+                    <div class="price-item" id="order-value-row" style="display: none;">
+                        <span>قيمة البضاعة:</span>
+                        <strong id="display-order-amount">0 د.ل</strong>
+                    </div>
+                </div>
+
+                <div class="grand-total-box">
+                    <span class="total-title">الإجمالي المطلوب:</span>
+                    <div class="total-amount">
+                        <span id="grand-total">10</span>
+                        <small>دينار ليبي</small>
+                    </div>
+                </div>
+
+                <button type="button" id="copy-btn" class="copy-btn">
+                    📋 نسخ تفاصيل التسعيرة
+                </button>
+            </div>
+
+        </section>
+
+        <footer class="app-footer">
+            <p>أميال .. دايماً أقرب لك 🚚 | خدمة توصيل آمنة وسريعة</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
